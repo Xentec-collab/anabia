@@ -2,7 +2,6 @@ import { Suspense } from "react";
 import ShopCatalog from "@/components/ShopCatalog";
 import type { Product, DatabaseProduct } from "@/lib/supabase";
 import { createServerClient } from "@/lib/supabase";
-import { DEMO_PRODUCTS } from "@/lib/demoProducts";
 
 import { resolveDirectImageUrl } from "@/lib/resolveImageUrl";
 

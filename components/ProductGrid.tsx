@@ -2,13 +2,22 @@
 
 import { useState, useMemo } from "react";
 import type { Product } from "@/lib/supabase";
-import type { Category, SortOption } from "./FilterBar";
 import ProductCard from "./ProductCard";
+
+export type SortOption = "default" | "price-asc" | "price-desc" | "newest" | "name-az";
+
+export const SORT_OPTIONS: { label: string; value: SortOption }[] = [
+  { label: "Featured", value: "default" },
+  { label: "Price: Low → High", value: "price-asc" },
+  { label: "Price: High → Low", value: "price-desc" },
+  { label: "Newest", value: "newest" },
+  { label: "Name A–Z", value: "name-az" },
+];
 
 interface ProductGridProps {
   products: Product[];
-  activeCategory?: Category;
   activeSort?: SortOption;
+  onSelectSort?: (sort: SortOption) => void;
   pageSize?: number;
 }
 
@@ -19,32 +28,21 @@ function parsePrice(price: string | number): number {
 
 export default function ProductGrid({
   products,
-  activeCategory = "all",
   activeSort = "default",
+  onSelectSort,
   pageSize = 6,
 }: ProductGridProps) {
   const [visibleCount, setVisibleCount] = useState(pageSize);
-  const [prevFilter, setPrevFilter] = useState(`${activeCategory}-${activeSort}`);
+  const [prevSort, setPrevSort] = useState(activeSort);
 
-  const currentFilter = `${activeCategory}-${activeSort}`;
-
-  // Reset pagination cleanly when category or sort changes
-  if (prevFilter !== currentFilter) {
-    setPrevFilter(currentFilter);
+  // Reset pagination cleanly when sort changes
+  if (prevSort !== activeSort) {
+    setPrevSort(activeSort);
     setVisibleCount(pageSize);
   }
 
   const processedProducts = useMemo(() => {
-    // 1. Filter by category
-    const filtered =
-      activeCategory === "all"
-        ? products
-        : products.filter(
-            (p) => p.category.toLowerCase() === activeCategory.toLowerCase()
-          );
-
-    // 2. Sort
-    const sorted = [...filtered];
+    const sorted = [...products];
     switch (activeSort) {
       case "price-asc":
         sorted.sort((a, b) => parsePrice(a.price) - parsePrice(b.price));
@@ -67,12 +65,12 @@ export default function ProductGrid({
     }
 
     return sorted;
-  }, [products, activeCategory, activeSort]);
+  }, [products, activeSort]);
 
   if (processedProducts.length === 0) {
     return (
       <div className="py-20 text-center text-[var(--muted)] text-[14px]">
-        No products found in this collection.
+        No products available right now.
       </div>
     );
   }
@@ -81,17 +79,46 @@ export default function ProductGrid({
   const hasMore = visibleCount < processedProducts.length;
 
   return (
-    <section className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24">
-      {/* Product count */}
-      <div className="mb-7 flex items-center justify-between text-[12px] text-[var(--muted)]">
-        <span className="inline-flex items-center gap-2">
+    <section className="max-w-6xl w-full mx-auto px-4 sm:px-6 pt-8 pb-24">
+      {/* Inline Piece Count & Minimal Sort Selector */}
+      <div className="mb-10 pb-4 border-b border-[var(--line)] flex flex-wrap items-center justify-between gap-4">
+        <span className="inline-flex items-center gap-2 text-[12px] text-[var(--muted)]">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
           Showing {visibleProducts.length} of {processedProducts.length}{" "}
           {processedProducts.length === 1 ? "piece" : "pieces"}
         </span>
+
+        {onSelectSort && (
+          <div className="flex items-center gap-2.5">
+            <label
+              htmlFor="catalog-sort"
+              className="text-[11px] uppercase tracking-wider text-[var(--muted)]"
+            >
+              Sort
+            </label>
+            <select
+              id="catalog-sort"
+              value={activeSort}
+              onChange={(e) => onSelectSort(e.target.value as SortOption)}
+              className="h-8 px-3 bg-[var(--surface)] border border-[var(--line)] text-[13px] text-[var(--ink)] focus:outline-none focus:border-[var(--accent)] rounded-none cursor-pointer appearance-none pr-8 transition-colors duration-100"
+              style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2378716C' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`,
+                backgroundRepeat: "no-repeat",
+                backgroundPosition: "right 8px center",
+              }}
+            >
+              {SORT_OPTIONS.map((opt) => (
+                <option key={opt.value} value={opt.value}>
+                  {opt.label}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+      {/* Spacious 2-Column Gallery Layout */}
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 lg:gap-x-14 gap-y-14">
         {visibleProducts.map((product, index) => (
           <ProductCard
             key={product.id}
@@ -110,7 +137,7 @@ export default function ProductGrid({
 
       {/* Load More Button */}
       {hasMore && (
-        <div className="mt-14 flex justify-center">
+        <div className="mt-16 flex justify-center">
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + pageSize)}

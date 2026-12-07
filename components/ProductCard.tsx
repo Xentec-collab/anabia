@@ -108,7 +108,7 @@ export default function ProductCard(props: ProductCardProps) {
               src={image_url}
               alt={name}
               fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 384px"
+              sizes="(max-width: 768px) 100vw, 560px"
               priority={isPriority}
               loading={isPriority ? "eager" : "lazy"}
               placeholder={fallbackDirect ? undefined : "blur"}
@@ -152,28 +152,35 @@ export default function ProductCard(props: ProductCardProps) {
         )}
       </div>
 
-      {/* Minimalist Single-Row Editorial Footer */}
+      {/* Spacious Gallery Editorial Card Footer */}
       <Link
         href={`/product/${id}`}
         prefetch={false}
-        className="pt-3.5 pb-1 flex flex-col gap-1.5 block cursor-pointer"
+        className="pt-4 pb-1 flex flex-col gap-2 block cursor-pointer"
       >
-        <div className="flex items-baseline justify-between gap-3">
-          <h2 className="text-[14px] text-[var(--ink)] font-normal truncate group-hover:text-[var(--accent)] transition-colors">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="font-serif text-[17px] sm:text-[18px] text-[var(--ink)] font-normal truncate group-hover:text-[var(--accent)] transition-colors">
             {name}
           </h2>
-          <span className="text-[13px] text-[var(--ink)] font-medium whitespace-nowrap">
+          <span className="text-[14px] text-[var(--ink)] font-medium whitespace-nowrap">
             {formattedPrice}
           </span>
         </div>
-        {category && (
-          <div className="inline-flex items-center gap-1.5">
-            <span className={`w-1.5 h-1.5 rounded-full ${catTheme.dot}`} />
-            <span className="text-[11px] uppercase tracking-wider text-[var(--muted)]">
+        <div className="flex items-center justify-between gap-3">
+          {category && (
+            <span
+              className={`inline-flex items-center gap-1.5 px-2 py-0.5 border text-[10px] uppercase tracking-wider font-medium ${catTheme.pillBg} ${catTheme.pillText} ${catTheme.pillBorder}`}
+            >
+              <span className={`w-1.5 h-1.5 rounded-full ${catTheme.dot}`} />
               {category}
             </span>
-          </div>
-        )}
+          )}
+          {specs && (
+            <span className="text-[12px] text-[var(--muted)] truncate">
+              {specs}
+            </span>
+          )}
+        </div>
       </Link>
     </article>
   );
