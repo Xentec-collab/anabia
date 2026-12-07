@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import toast from "react-hot-toast";
 
 export interface OrderItem {
@@ -123,7 +123,7 @@ export default function AdminOrdersTable({
       <div className="border border-[#E5E4E0] bg-white overflow-x-auto">
         <table className="w-full text-left border-collapse">
           <thead>
-            <tr className="border-b border-[#E5E4E0] bg-[#FBFBFA] text-[11px] uppercase tracking-wider text-[#8A8780]">
+            <tr className="border-b border-[#E5E4E0] bg-[#FBFBFA] text-[11px] uppercase tracking-wider text-[#8A8780] whitespace-nowrap">
               <th className="py-3.5 px-4 font-medium w-8"></th>
               <th className="py-3.5 px-4 font-medium">Date</th>
               <th className="py-3.5 px-4 font-medium">Customer Name</th>
@@ -160,7 +160,7 @@ export default function AdminOrdersTable({
                   : 0;
 
                 return (
-                  <tbody key={order.id} className="border-b border-[#E5E4E0]">
+                  <Fragment key={order.id}>
                     <tr
                       onClick={() => toggleExpand(order.id)}
                       className={`hover:bg-[#F9F8F6] transition-colors cursor-pointer select-none ${
@@ -210,7 +210,7 @@ export default function AdminOrdersTable({
                       </td>
 
                       {/* Items Count */}
-                      <td className="py-3.5 px-4">
+                      <td className="py-3.5 px-4 whitespace-nowrap">
                         {totalItemsCount} {totalItemsCount === 1 ? "item" : "items"}
                       </td>
 
@@ -374,7 +374,7 @@ export default function AdminOrdersTable({
                         </td>
                       </tr>
                     )}
-                  </tbody>
+                  </Fragment>
                 );
               })
             )}
