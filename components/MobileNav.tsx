@@ -48,8 +48,6 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
 
   const links = [
     { name: "Shop", href: "/" },
-    { name: "About", href: "/about" },
-    { name: "Journal", href: "/journal" },
     { name: "Contact", href: "/contact" },
   ];
 

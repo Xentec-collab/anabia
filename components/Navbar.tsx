@@ -77,28 +77,6 @@ export default function Navbar() {
             >
               Shop
             </Link>
-            <Link
-              href="/about"
-              aria-current={pathname === "/about" ? "page" : undefined}
-              className={`text-[13px] transition-colors pb-0.5 whitespace-nowrap ${
-                pathname === "/about"
-                  ? "text-[var(--ink)] border-b border-[var(--ink)]"
-                  : "text-[var(--muted)] hover:text-[var(--ink)]"
-              }`}
-            >
-              About
-            </Link>
-            <Link
-              href="/journal"
-              aria-current={pathname.startsWith("/journal") ? "page" : undefined}
-              className={`text-[13px] transition-colors pb-0.5 whitespace-nowrap ${
-                pathname.startsWith("/journal")
-                  ? "text-[var(--ink)] border-b border-[var(--ink)]"
-                  : "text-[var(--muted)] hover:text-[var(--ink)]"
-              }`}
-            >
-              Journal
-            </Link>
           </nav>
 
           {/* Right: Search + Cart Badge */}
