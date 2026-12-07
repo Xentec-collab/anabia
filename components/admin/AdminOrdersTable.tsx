@@ -249,7 +249,38 @@ export default function AdminOrdersTable({
                     {isExpanded && (
                       <tr className="bg-[#FAF9F7]">
                         <td colSpan={8} className="p-6">
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-white p-5 border border-[#E5E4E0]">
+                          <div className="bg-white p-5 border border-[#E5E4E0] space-y-5">
+                            {/* Top Action Bar: Order Ref & Download Invoice */}
+                            <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E5E4E0]">
+                              <span className="text-[12px] font-mono text-[#66645E]">
+                                Order Ref: <strong className="text-[#1A1A1A]">ANB-{order.id.slice(0, 8).toUpperCase()}</strong>
+                              </span>
+                              <a
+                                href={`/api/admin/orders/${order.id}/invoice`}
+                                download={`ANB-${order.id.slice(0, 8).toUpperCase()}.pdf`}
+                                onClick={(e) => e.stopPropagation()}
+                                className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#1A1A1A] text-white text-[12px] font-medium hover:bg-black transition-colors rounded-none"
+                              >
+                                <svg
+                                  width="14"
+                                  height="14"
+                                  className="w-3.5 h-3.5"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  strokeWidth="1.75"
+                                  viewBox="0 0 24 24"
+                                >
+                                  <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"
+                                  />
+                                </svg>
+                                Download Invoice (PDF)
+                              </a>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                             {/* Left: Customer & Delivery Details */}
                             <div className="space-y-3">
                               <h3 className="text-[11px] uppercase tracking-wider text-[#8A8780] font-semibold">
@@ -371,6 +402,7 @@ export default function AdminOrdersTable({
                               </div>
                             </div>
                           </div>
+                        </div>
                         </td>
                       </tr>
                     )}

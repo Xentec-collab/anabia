@@ -41,6 +41,11 @@ export default function OrderModal({
   }>({});
 
   const [loading, setLoading] = useState(false);
+  const [orderSuccess, setOrderSuccess] = useState<{
+    orderRef: string;
+    whatsappUrl: string | null;
+    isRestock: boolean;
+  } | null>(null);
 
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
@@ -67,10 +72,11 @@ export default function OrderModal({
     return () => window.removeEventListener("keydown", handleEscape);
   }, [isOpen, onClose]);
 
-  // Reset errors when modal is closed
+  // Reset errors and confirmation state when modal is closed
   useEffect(() => {
     if (!isOpen) {
       setErrors({});
+      setOrderSuccess(null);
     }
   }, [isOpen]);
 
@@ -81,6 +87,13 @@ export default function OrderModal({
     0
   );
   const formattedSubtotal = `₹${subtotal.toLocaleString("en-IN")}`;
+
+  const buildWhatsappUrl = (text: string): string | null => {
+    const rawNumber = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP || "";
+    const digits = rawNumber.replace(/[^0-9]/g, "");
+    if (!digits) return null;
+    return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -169,23 +182,27 @@ export default function OrderModal({
           throw new Error(errData.error || "Failed to submit restock inquiry");
         }
 
+        const resData = await res.json().catch(() => ({}));
+        const orderRef = resData.orderId || "";
+
         // WhatsApp message for restock inquiry
-        const whatsappMsg = `⚠️ RESTOCK INQUIRY — Princess Anabiya (customer wants this when available)\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCity / State: ${formData.city.trim()}\nProduct: ${
+        const whatsappMsg = `⚠️ RESTOCK INQUIRY — Princess Anabiya\n${
+          orderRef ? `Ref: ${orderRef}\n` : ""
+        }Customer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCity / State: ${formData.city.trim()}\nProduct: ${
           restockProduct?.name || "Catalog Item"
         }\nNotes: ${formData.notes.trim() || "None"}`;
 
-        const whatsappNumber = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP;
-        if (whatsappNumber) {
-          window.open(
-            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-              whatsappMsg
-            )}`,
-            "_blank"
-          );
+        const whatsappUrl = buildWhatsappUrl(whatsappMsg);
+        if (whatsappUrl) {
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         }
 
         toast.success("Noted! We'll reach out as soon as it's back in stock.");
-        onClose();
+        setOrderSuccess({
+          orderRef,
+          whatsappUrl,
+          isRestock: true,
+        });
       } else {
         // Standard wholesale order submission
         const payload = {
@@ -211,6 +228,9 @@ export default function OrderModal({
           throw new Error(errData.error || "Failed to place order");
         }
 
+        const resData = await res.json().catch(() => ({}));
+        const orderRef = resData.orderId || "";
+
         // Build WhatsApp message
         const itemsList = items
           .map(
@@ -221,25 +241,26 @@ export default function OrderModal({
           )
           .join("\n");
 
-        const message = `*New Order — Princess Anabiya*\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCompany: ${
+        const message = `*New Order — Princess Anabiya*${
+          orderRef ? `\n*Order Ref:* ${orderRef}` : ""
+        }\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCompany: ${
           formData.company_name.trim() || "N/A"
         }\nDelivery Address: ${formData.address.trim()}\nCity / State: ${formData.city.trim()}\n\n*Items:*\n${itemsList}\n\n*Subtotal: ₹${subtotal.toLocaleString(
           "en-IN"
         )}*\n\nNotes: ${formData.notes.trim() || "None"}`;
 
-        const whatsappNumber = process.env.NEXT_PUBLIC_CLIENT_WHATSAPP;
-        if (whatsappNumber) {
-          window.open(
-            `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-              message
-            )}`,
-            "_blank"
-          );
+        const whatsappUrl = buildWhatsappUrl(message);
+        if (whatsappUrl) {
+          window.open(whatsappUrl, "_blank", "noopener,noreferrer");
         }
 
         toast.success("Order placed! We'll contact you within 24 hours.");
         clearCart();
-        onClose();
+        setOrderSuccess({
+          orderRef,
+          whatsappUrl,
+          isRestock: false,
+        });
       }
     } catch (error: unknown) {
       console.error("Order placement error:", error);
@@ -284,14 +305,67 @@ export default function OrderModal({
           </svg>
         </button>
 
-        <h2 className="font-serif text-[24px] text-[var(--ink)] mb-2">
-          {isRestockMode ? "We'll call you when it's back" : "Place your order"}
-        </h2>
-        {isRestockMode && (
-          <p className="text-[13px] text-[var(--muted)] mb-6 leading-relaxed">
-            Leave your details and we'll reach out the moment this item is restocked.
-          </p>
-        )}
+        {orderSuccess ? (
+          <div className="py-4 text-center space-y-5">
+            <div className="w-11 h-11 mx-auto rounded-full bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-700">
+              <svg
+                width="22"
+                height="22"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div>
+              <h2 className="font-serif text-[24px] text-[var(--ink)]">
+                {orderSuccess.isRestock ? "Restock Request Saved" : "Order Confirmed"}
+              </h2>
+              {orderSuccess.orderRef && (
+                <p className="text-[12px] font-mono uppercase tracking-wider text-[var(--accent)] mt-1">
+                  Order Ref: {orderSuccess.orderRef}
+                </p>
+              )}
+              <p className="text-[13px] text-[var(--muted)] mt-3 leading-relaxed">
+                {orderSuccess.isRestock
+                  ? "We've logged your request and will notify you as soon as this piece returns."
+                  : "Your order has been received. Tap below to send your order summary directly to us on WhatsApp."}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-3 pt-2">
+              {orderSuccess.whatsappUrl && (
+                <a
+                  href={orderSuccess.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full h-12 bg-[#1B7F4B] hover:bg-[#15663C] text-white text-[13px] font-medium flex items-center justify-center gap-2 transition-colors rounded-none"
+                >
+                  <span>Send Order on WhatsApp ↗</span>
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={onClose}
+                className="w-full h-11 bg-[var(--ghost)] hover:bg-[var(--line)] text-[var(--ink)] text-[13px] transition-colors cursor-pointer rounded-none"
+              >
+                Done
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <h2 className="font-serif text-[24px] text-[var(--ink)] mb-2">
+              {isRestockMode ? "We'll call you when it's back" : "Place your order"}
+            </h2>
+            {isRestockMode && (
+              <p className="text-[13px] text-[var(--muted)] mb-6 leading-relaxed">
+                Leave your details and we'll reach out the moment this item is restocked.
+              </p>
+            )}
 
         <form onSubmit={handleSubmit} noValidate className="space-y-6">
           <div className="space-y-4">
@@ -476,6 +550,8 @@ export default function OrderModal({
               : "Place Order"}
           </button>
         </form>
+          </>
+        )}
       </div>
     </div>
   );
