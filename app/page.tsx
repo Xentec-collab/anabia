@@ -54,12 +54,39 @@ export default async function HomePage() {
 
   return (
     <div className="flex flex-col w-full">
-      {/* Editorial Hero Statement */}
-      <section className="h-[260px] flex items-center justify-center flex-col text-center px-4">
-        <h1 className="font-serif text-[36px] md:text-[40px] text-[var(--ink)] max-w-[560px] leading-tight font-normal">
-          Considered things for considered people
-        </h1>
-        <div className="w-12 h-[1px] bg-[var(--line)] mt-6 mx-auto" />
+      {/* Editorial Split Hero */}
+      <section className="relative overflow-hidden border-b border-[var(--line)] bg-gradient-to-b from-[#F5EFE6]/70 via-[#FAF8F4] to-[#FAF8F4]">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-0 w-80 h-80 rounded-full bg-[#A64B2A]/[0.06] blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 left-12 w-72 h-72 rounded-full bg-[#4A6B53]/[0.06] blur-3xl"
+        />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-12 md:py-16 flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div className="max-w-[560px]">
+            <span className="inline-block text-[11px] uppercase tracking-[0.18em] text-[var(--accent)] font-medium mb-3">
+              Curated Studio Archive
+            </span>
+            <h1 className="font-serif text-[34px] md:text-[42px] text-[var(--ink)] leading-[1.12] font-normal text-balance">
+              Considered things for considered people
+            </h1>
+          </div>
+
+          <div className="flex flex-col md:items-end gap-3 max-w-[300px]">
+            <p className="text-[13px] leading-relaxed text-[var(--muted)] md:text-right">
+              Small-batch garments, stoneware, and quiet everyday objects crafted in natural tones.
+            </p>
+            <div className="flex items-center gap-2" aria-hidden="true">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#4A6B53]" title="Clothing" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#9C6B21]" title="Accessories" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#A64B2A]" title="Home" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#6E4B63]" title="Care" />
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* Shop Catalog with Instant Filtering & Sorting */}

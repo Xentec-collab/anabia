@@ -7,19 +7,25 @@
   --color-muted: var(--muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
   --color-ghost: var(--ghost);
   --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-dm-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
-  --bg: #F9F8F6;
+  --bg: #FAF8F4;
   --surface: #FFFFFF;
-  --ink: #1A1A1A;
-  --muted: #8A8780;
-  --line: #E5E4E0;
-  --accent: #2D2D2D;
-  --ghost: #F2F1EF;
+  --ink: #1C1917;
+  --muted: #78716C;
+  --line: #E7E2DA;
+  --accent: #A64B2A;
+  --accent-soft: #F6EAE4;
+  --ghost: #F2EDE5;
+  --cat-clothing: #4A6B53;
+  --cat-accessories: #9C6B21;
+  --cat-home: #A64B2A;
+  --cat-care: #6E4B63;
   --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-calm: cubic-bezier(0.25, 1, 0.5, 1);
 }

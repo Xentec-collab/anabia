@@ -71,8 +71,8 @@ export default function Navbar() {
               aria-current={pathname === "/" ? "page" : undefined}
               className={`text-[13px] transition-colors pb-0.5 whitespace-nowrap ${
                 pathname === "/"
-                  ? "text-[var(--ink)] border-b border-[var(--ink)]"
-                  : "text-[var(--muted)] hover:text-[var(--ink)]"
+                  ? "text-[var(--ink)] border-b-2 border-[var(--accent)] font-medium"
+                  : "text-[var(--muted)] hover:text-[var(--accent)]"
               }`}
             >
               Shop
@@ -85,7 +85,7 @@ export default function Navbar() {
               type="button"
               aria-label="Search catalog"
               onClick={() => setSearchOpen(!searchOpen)}
-              className="text-[var(--ink)] hover:text-[var(--muted)] active:scale-95 transition-all p-1 flex items-center justify-center cursor-pointer select-none"
+              className="text-[var(--ink)] hover:text-[var(--accent)] active:scale-95 transition-all p-1 flex items-center justify-center cursor-pointer select-none"
             >
               <svg
                 width="20"
@@ -108,7 +108,7 @@ export default function Navbar() {
               href="/cart"
               aria-label="Shopping bag"
               style={{ color: "inherit" }}
-              className="relative text-[var(--ink)] hover:text-[var(--muted)] active:scale-95 transition-all p-1 flex items-center justify-center select-none"
+              className="relative text-[var(--ink)] hover:text-[var(--accent)] active:scale-95 transition-all p-1 flex items-center justify-center select-none"
             >
               <svg
                 width="20"
@@ -128,7 +128,7 @@ export default function Navbar() {
               {itemCount > 0 && (
                 <span
                   key={itemCount}
-                  className={`absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--ink)] text-[var(--surface)] text-[10px] leading-none flex items-center justify-center font-medium animate-badge-in ${
+                  className={`absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[var(--accent)] text-white text-[10px] leading-none flex items-center justify-center font-medium animate-badge-in ${
                     badgeBump ? "animate-badge-bump" : ""
                   }`}
                 >

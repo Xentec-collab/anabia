@@ -28,7 +28,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#F9F8F6",
+  themeColor: "#FAF8F4",
 };
 
 export default function RootLayout({
@@ -39,8 +39,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${dmSans.variable}`}>
       <body
-        className="bg-[var(--bg)] text-[var(--ink)] antialiased selection:bg-[var(--line)]"
-        style={{ backgroundColor: "#F9F8F6", color: "#1A1A1A" }}
+        className="bg-[var(--bg)] text-[var(--ink)] antialiased selection:bg-[var(--accent-soft)] selection:text-[var(--ink)]"
+        style={{ backgroundColor: "#FAF8F4", color: "#1C1917" }}
       >
         <StoreLayoutShell>{children}</StoreLayoutShell>
         <Toaster
@@ -48,13 +48,14 @@ export default function RootLayout({
           toastOptions={{
             duration: 1400,
             style: {
-              background: "#1A1A1A",
-              color: "#FFFFFF",
+              background: "#1C1917",
+              color: "#FAF8F4",
               borderRadius: "0px",
+              borderLeft: "3px solid #A64B2A",
               fontSize: "13px",
               fontFamily: "var(--font-dm-sans), sans-serif",
               padding: "10px 18px",
-              boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
+              boxShadow: "0 4px 12px rgba(28,25,23,0.12)",
             },
           }}
         />

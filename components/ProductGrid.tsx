@@ -81,13 +81,17 @@ export default function ProductGrid({
   const hasMore = visibleCount < processedProducts.length;
 
   return (
-    <section className="max-w-6xl w-full mx-auto px-6 pb-24">
+    <section className="max-w-6xl w-full mx-auto px-4 sm:px-6 pb-24">
       {/* Product count */}
-      <div className="mb-6 text-[12px] text-[var(--muted)]">
-        Showing {visibleProducts.length} of {processedProducts.length} products
+      <div className="mb-7 flex items-center justify-between text-[12px] text-[var(--muted)]">
+        <span className="inline-flex items-center gap-2">
+          <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+          Showing {visibleProducts.length} of {processedProducts.length}{" "}
+          {processedProducts.length === 1 ? "piece" : "pieces"}
+        </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
         {visibleProducts.map((product, index) => (
           <ProductCard
             key={product.id}
@@ -106,11 +110,11 @@ export default function ProductGrid({
 
       {/* Load More Button */}
       {hasMore && (
-        <div className="mt-12 flex justify-center">
+        <div className="mt-14 flex justify-center">
           <button
             type="button"
             onClick={() => setVisibleCount((prev) => prev + pageSize)}
-            className="px-8 py-3 bg-[var(--ghost)] text-[var(--ink)] text-[13px] rounded-none hover:bg-[var(--line)] transition-colors duration-150 cursor-pointer select-none"
+            className="px-8 py-3 bg-[var(--surface)] border border-[var(--line)] text-[var(--ink)] text-[13px] rounded-none hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors duration-150 cursor-pointer select-none"
           >
             Load more
           </button>

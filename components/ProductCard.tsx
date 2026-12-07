@@ -6,6 +6,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import type { Product } from "@/lib/supabase";
 import { useCartStore } from "@/store/cartStore";
+import { getCategoryTheme, SOLID_BLUR_DATA_URL } from "@/lib/categoryTheme";
 
 export interface ProductCardProps {
   id?: string;
@@ -19,10 +20,6 @@ export interface ProductCardProps {
   index?: number;
   product?: Product;
 }
-
-// 1x1 SVG with #F2F1EF solid color base64 encoded for instant blurDataURL
-const SOLID_BLUR_DATA_URL =
-  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxIDEiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNGMkYxRUYiLz48L3N2Zz4=";
 
 export default function ProductCard(props: ProductCardProps) {
   const id = props.id ?? props.product?.id ?? "";
@@ -38,6 +35,8 @@ export default function ProductCard(props: ProductCardProps) {
   const [added, setAdded] = useState(false);
   const [imageError, setImageError] = useState(false);
   const [fallbackDirect, setFallbackDirect] = useState(false);
+
+  const catTheme = getCategoryTheme(category);
 
   // Directly load images from external CDNs (like Cloudinary, ImgBB) without serverless proxy delay
   const isDirectCdn = Boolean(
@@ -91,7 +90,7 @@ export default function ProductCard(props: ProductCardProps) {
     <article className="flex flex-col group">
       {/* 4:5 Aspect Frame */}
       <div
-        className="aspect-[4/5] w-full bg-[#F2F1EF] overflow-hidden relative flex items-center justify-center rounded-none"
+        className="aspect-[4/5] w-full bg-[var(--ghost)] border border-[var(--line)]/60 overflow-hidden relative flex items-center justify-center rounded-none transition-colors duration-300 group-hover:border-[var(--accent)]/40"
         style={{ position: "relative", aspectRatio: "4/5", width: "100%", overflow: "hidden" }}
       >
         <Link
@@ -101,7 +100,7 @@ export default function ProductCard(props: ProductCardProps) {
           aria-label={`View ${name}`}
         >
           {imageError || !image_url ? (
-            <div className="w-full h-full bg-[#F2F1EF] flex items-center justify-center text-[var(--muted)] text-[12px] select-none">
+            <div className="w-full h-full bg-[var(--ghost)] flex items-center justify-center text-[var(--muted)] text-[12px] select-none">
               <span>Image unavailable</span>
             </div>
           ) : (
@@ -123,7 +122,7 @@ export default function ProductCard(props: ProductCardProps) {
 
         {/* Low Stock Badge */}
         {stock !== undefined && stock > 0 && stock < 5 && (
-          <span className="absolute top-3 left-3 z-10 pointer-events-none px-2 py-0.5 bg-amber-50 text-amber-700 text-[11px] font-medium border border-amber-200">
+          <span className="absolute top-3 left-3 z-10 pointer-events-none px-2.5 py-0.5 bg-[#FFFBEB]/95 text-[#92400E] text-[11px] font-medium border border-[#FDE68A]">
             Only {stock} left
           </span>
         )}
@@ -131,36 +130,50 @@ export default function ProductCard(props: ProductCardProps) {
         {/* Out of Stock Bottom Pill */}
         {isOutOfStock && (
           <div className="absolute bottom-3 left-0 right-0 z-10 flex justify-center pointer-events-none">
-            <span className="px-3 py-1 bg-black/60 backdrop-blur-sm text-white text-[12px] font-normal tracking-wide rounded-full">
+            <span className="px-3 py-1 bg-[#1C1917]/75 backdrop-blur-sm text-white text-[12px] font-normal tracking-wide rounded-full">
               Out of stock
             </span>
           </div>
         )}
 
-        {/* Hover "Add to cart" Button */}
+        {/* Hover "Add to cart" Action */}
         {!isOutOfStock && (
           <button
             type="button"
             onClick={handleAddToCart}
-            className="absolute bottom-3 left-3 right-3 z-10 py-2.5 text-center text-[13px] bg-[var(--surface)] text-[var(--ink)] border border-[var(--line)] opacity-95 md:opacity-0 md:group-hover:opacity-100 font-normal rounded-none hover:border-[var(--ink)] active:scale-[0.98] transition-all duration-150 cursor-pointer select-none"
+            className={`absolute bottom-3 left-3 right-3 z-10 py-2.5 text-center text-[13px] border opacity-95 md:opacity-0 md:group-hover:opacity-100 font-normal rounded-none active:scale-[0.98] transition-all duration-150 cursor-pointer select-none ${
+              added
+                ? "bg-[var(--accent)] text-white border-[var(--accent)]"
+                : "bg-[var(--surface)]/95 text-[var(--ink)] border-[var(--line)] hover:bg-[var(--accent)] hover:text-white hover:border-[var(--accent)]"
+            }`}
           >
             {added ? "Added to bag" : "Add to cart"}
           </button>
         )}
       </div>
 
-      {/* Product Details Link */}
+      {/* Minimalist Single-Row Editorial Footer */}
       <Link
         href={`/product/${id}`}
         prefetch={false}
-        className="pt-3 pb-1 flex flex-col gap-1 block cursor-pointer"
+        className="pt-3.5 pb-1 flex flex-col gap-1.5 block cursor-pointer"
       >
-        <h2 className="text-[14px] text-[var(--ink)] font-normal truncate group-hover:underline underline-offset-2">
-          {name}
-        </h2>
-        <span className="text-[13px] text-[var(--muted)] font-normal">
-          {formattedPrice}
-        </span>
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-[14px] text-[var(--ink)] font-normal truncate group-hover:text-[var(--accent)] transition-colors">
+            {name}
+          </h2>
+          <span className="text-[13px] text-[var(--ink)] font-medium whitespace-nowrap">
+            {formattedPrice}
+          </span>
+        </div>
+        {category && (
+          <div className="inline-flex items-center gap-1.5">
+            <span className={`w-1.5 h-1.5 rounded-full ${catTheme.dot}`} />
+            <span className="text-[11px] uppercase tracking-wider text-[var(--muted)]">
+              {category}
+            </span>
+          </div>
+        )}
       </Link>
     </article>
   );

@@ -7,19 +7,19 @@ import toast from "react-hot-toast";
 import type { Product } from "@/lib/supabase";
 import { useCartStore } from "@/store/cartStore";
 import OrderModal from "@/components/OrderModal";
+import { getCategoryTheme, SOLID_BLUR_DATA_URL } from "@/lib/categoryTheme";
 
 interface ProductDetailClientProps {
   product: Product;
 }
-
-const SOLID_BLUR_DATA_URL =
-  "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxIDEiPjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiNGMkYxRUYiLz48L3N2Zz4=";
 
 export default function ProductDetailClient({ product }: ProductDetailClientProps) {
   const [imageError, setImageError] = useState(false);
   const [fallbackDirect, setFallbackDirect] = useState(false);
   const [added, setAdded] = useState(false);
   const [notifyModalOpen, setNotifyModalOpen] = useState(false);
+
+  const catTheme = getCategoryTheme(product.category);
 
   // Directly load images from external CDNs (like Cloudinary, ImgBB) without serverless proxy delay
   const isDirectCdn = Boolean(
@@ -90,12 +90,12 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
 
   return (
     <div className="w-full">
-      <div className="max-w-6xl mx-auto px-6 pt-6 pb-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-6 pb-24">
         {/* Top Navigation */}
         <div className="mb-8">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted)] hover:text-[var(--ink)] transition-colors group"
+            className="inline-flex items-center gap-1.5 text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors group"
           >
             <span className="transition-transform duration-150 group-hover:-translate-x-0.5">
               ←
@@ -108,9 +108,9 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16 items-start">
           {/* Left Column (60% Desktop) - Full Width Image */}
           <div className="w-full lg:w-[60%] flex-shrink-0">
-            <div className="aspect-[4/5] w-full bg-[#F2F1EF] overflow-hidden relative border border-[var(--line)]/40">
+            <div className="aspect-[4/5] w-full bg-[var(--ghost)] overflow-hidden relative border border-[var(--line)]/70">
               {imageError || !product.image_url ? (
-                <div className="w-full h-full bg-[#F2F1EF] flex items-center justify-center text-[var(--muted)] text-[13px] select-none">
+                <div className="w-full h-full bg-[var(--ghost)] flex items-center justify-center text-[var(--muted)] text-[13px] select-none">
                   Image unavailable
                 </div>
               ) : (
@@ -133,8 +133,11 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
           {/* Right Column (40% Desktop) - Product Info */}
           <div className="w-full lg:w-[40%] flex flex-col">
             {/* Category Tag */}
-            <div className="mb-2">
-              <span className="inline-block text-[11px] uppercase tracking-widest text-[var(--muted)] font-medium">
+            <div className="mb-3">
+              <span
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 border text-[11px] uppercase tracking-widest font-medium ${catTheme.pillBg} ${catTheme.pillText} ${catTheme.pillBorder}`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${catTheme.dot}`} />
                 {product.category}
               </span>
             </div>
@@ -145,7 +148,7 @@ export default function ProductDetailClient({ product }: ProductDetailClientProp
             </h1>
 
             {/* Price */}
-            <p className="text-[18px] text-[var(--ink)] font-normal mt-3">
+            <p className="text-[18px] text-[var(--accent)] font-medium mt-3">
               {formattedPrice}
             </p>
 
