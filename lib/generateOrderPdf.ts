@@ -29,7 +29,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
       margin: 45,
       info: {
         Title: `Order_${data.orderId}`,
-        Author: "Anabia",
+        Author: "Princess Anabiya",
         Subject: "Wholesale Order Invoice",
       },
     });
@@ -48,10 +48,10 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
     // 1. HEADER SECTION
     // ----------------------------------------------------
     doc
-      .fontSize(22)
+      .fontSize(18)
       .font("Helvetica-Bold")
       .fillColor(primaryColor)
-      .text("A N A B I A", 45, 45, { characterSpacing: 2 });
+      .text("PRINCESS ANABIYA", 45, 45, { characterSpacing: 1.5, width: 295 });
 
     doc
       .fontSize(8)
@@ -129,7 +129,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
       .fontSize(9)
       .font("Helvetica")
       .fillColor(primaryColor)
-      .text("Store: Anabia Traders", 330, metaTop + 16)
+      .text("Store: Princess Anabiya", 330, metaTop + 16)
       .text("Packaging: Plastic-free archival kraft", 330, metaTop + 30)
       .text("Dispatch: Within 48 hours", 330, metaTop + 43)
       .text("Inquiries: ayanhusain2907@gmail.com", 330, metaTop + 56)
@@ -333,7 +333,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
         footerY + 12,
         { align: "center", width: 505 }
       )
-      .text("© Anabia • Inquiries & Support: ayanhusain2907@gmail.com", 45, footerY + 24, {
+      .text("© Princess Anabiya • Inquiries & Support: ayanhusain2907@gmail.com", 45, footerY + 24, {
         align: "center",
         width: 505,
       });

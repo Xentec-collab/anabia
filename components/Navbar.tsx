@@ -29,9 +29,9 @@ export default function Navbar() {
   return (
     <>
       <header className="fixed top-0 left-0 right-0 w-full z-50 bg-[var(--bg)]/90 backdrop-blur-md border-b border-[var(--line)]">
-        <div className="h-14 max-w-6xl mx-auto px-6 flex items-center justify-between relative">
+        <div className="h-14 max-w-6xl mx-auto px-4 sm:px-6 flex items-center justify-between relative">
           {/* Left: Hamburger (mobile) + Wordmark */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               type="button"
               aria-label="Open menu"
@@ -55,20 +55,21 @@ export default function Navbar() {
               </svg>
             </button>
 
-            {/* Wordmark Left - 26px mobile / 28px desktop */}
+            {/* Wordmark Left - scaled gracefully for mobile and desktop */}
             <Link
               href="/"
-              className="font-serif text-[26px] md:text-[28px] leading-none select-none text-[var(--ink)] hover:opacity-80 transition-opacity"
+              className="font-serif text-[20px] sm:text-[23px] lg:text-[26px] leading-none whitespace-nowrap select-none text-[var(--ink)] hover:opacity-80 transition-opacity"
             >
-              Anabia
+              Princess Anabiya
             </Link>
           </div>
 
           {/* Links Center */}
-          <nav className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8">
+          <nav aria-label="Primary" className="hidden md:flex absolute left-1/2 -translate-x-1/2 items-center gap-8">
             <Link
               href="/"
-              className={`text-[13px] transition-colors pb-0.5 ${
+              aria-current={pathname === "/" ? "page" : undefined}
+              className={`text-[13px] transition-colors pb-0.5 whitespace-nowrap ${
                 pathname === "/"
                   ? "text-[var(--ink)] border-b border-[var(--ink)]"
                   : "text-[var(--muted)] hover:text-[var(--ink)]"
@@ -78,7 +79,8 @@ export default function Navbar() {
             </Link>
             <Link
               href="/about"
-              className={`text-[13px] transition-colors pb-0.5 ${
+              aria-current={pathname === "/about" ? "page" : undefined}
+              className={`text-[13px] transition-colors pb-0.5 whitespace-nowrap ${
                 pathname === "/about"
                   ? "text-[var(--ink)] border-b border-[var(--ink)]"
                   : "text-[var(--muted)] hover:text-[var(--ink)]"
@@ -88,7 +90,8 @@ export default function Navbar() {
             </Link>
             <Link
               href="/journal"
-              className={`text-[13px] transition-colors pb-0.5 ${
+              aria-current={pathname.startsWith("/journal") ? "page" : undefined}
+              className={`text-[13px] transition-colors pb-0.5 whitespace-nowrap ${
                 pathname.startsWith("/journal")
                   ? "text-[var(--ink)] border-b border-[var(--ink)]"
                   : "text-[var(--muted)] hover:text-[var(--ink)]"
@@ -99,7 +102,7 @@ export default function Navbar() {
           </nav>
 
           {/* Right: Search + Cart Badge */}
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
             <button
               type="button"
               aria-label="Search catalog"

@@ -4,7 +4,7 @@ import Image from "next/image";
 import { JOURNAL_ARTICLES } from "@/lib/journalData";
 
 export const metadata: Metadata = {
-  title: "Journal — Anabia",
+  title: "Journal — Princess Anabiya",
   description: "Stories behind the objects. Essays on materials, craft, and intentional living.",
 };
 

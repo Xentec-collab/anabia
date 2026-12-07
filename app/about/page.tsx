@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "About — Anabia",
+  title: "About — Princess Anabiya",
   description: "Considered things for considered people. Our philosophy, materials, and commitment to sustainability.",
 };
 
 export default function AboutPage() {
   return (
     <div className="w-full bg-[var(--bg)] min-h-screen">
-      <div className="w-full h-[200px] flex flex-col items-center justify-center pt-10">
-        <h1 className="font-serif text-[36px] md:text-[40px] text-[var(--ink)] mb-6">
-          About Anabia
+      <div className="w-full h-[200px] flex flex-col items-center justify-center pt-10 px-4 text-center">
+        <h1 className="font-serif text-[32px] md:text-[40px] text-[var(--ink)] mb-6">
+          About Princess Anabiya
         </h1>
         <div className="w-12 h-[1px] bg-[var(--line)]" />
       </div>
@@ -19,7 +19,7 @@ export default function AboutPage() {
         <section>
           <h2 className="font-serif text-[24px] text-[var(--ink)] mb-6">Our Philosophy</h2>
           <p className="text-[14px] leading-relaxed text-[var(--muted)] whitespace-pre-wrap">
-            Anabia was born from a simple conviction: the things we surround ourselves with should be made with intention. We curate and produce small-batch homewares, garments, and handcrafted objects that are designed to endure — not just physically, but emotionally.
+            Princess Anabiya was born from a simple conviction: the things we surround ourselves with should be made with intention. We curate and produce small-batch homewares, garments, and handcrafted objects that are designed to endure — not just physically, but emotionally.
 
             Every piece in our collection is chosen for its quiet beauty, honest construction, and the story of the hands that made it. We believe in slow commerce — taking time to source, to make, and to deliver things that matter.
           </p>
@@ -41,7 +41,7 @@ export default function AboutPage() {
         <section>
           <h2 className="font-serif text-[24px] text-[var(--ink)] mb-6">Sustainability</h2>
           <p className="text-[14px] leading-relaxed text-[var(--muted)]">
-            Sustainability at Anabia isn't a marketing label — it's the foundation of every decision we make.
+            Sustainability at Princess Anabiya isn't a marketing label — it's the foundation of every decision we make.
           </p>
           <ul className="text-[14px] leading-relaxed text-[var(--muted)] mt-4 space-y-2">
             <li>• Plastic-free, unbleached paper packaging</li>

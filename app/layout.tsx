@@ -19,7 +19,7 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Anabia — Minimalist E-Commerce",
+  title: "Princess Anabiya — Minimalist E-Commerce",
   description:
     "Considered things for considered people. Archival homewares, garments, and handcrafted objects.",
 };

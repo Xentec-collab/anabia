@@ -47,7 +47,7 @@ export default function AdminLoginForm() {
   return (
     <div className="w-full max-w-sm mx-auto bg-white border border-[#E5E4E0] p-8 shadow-sm">
       <div className="text-center mb-6">
-        <h1 className="font-serif text-[26px] text-[#1A1A1A]">Anabia</h1>
+        <h1 className="font-serif text-[26px] text-[#1A1A1A]">Princess Anabiya</h1>
         <p className="text-[12px] uppercase tracking-widest text-[#8A8780] mt-1">
           Store Management
         </p>

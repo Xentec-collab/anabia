@@ -40,12 +40,12 @@ export default function AdminHeader() {
     <header className="border-b border-[#E5E4E0] bg-white sticky top-0 z-40">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Left: Brand & Nav Links */}
-        <div className="flex items-center gap-8">
+        <div className="flex items-center gap-4 lg:gap-8">
           <Link
             href="/admin"
-            className="text-[17px] font-medium tracking-tight text-[#1A1A1A] hover:opacity-80 transition-opacity"
+            className="text-[16px] sm:text-[17px] font-medium tracking-tight text-[#1A1A1A] hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
           >
-            Anabia <span className="text-[12px] font-normal uppercase tracking-widest text-[#8A8780] ml-1">Admin</span>
+            Princess Anabiya <span className="text-[11px] sm:text-[12px] font-normal uppercase tracking-widest text-[#8A8780] ml-1">Admin</span>
           </Link>
 
           <nav className="hidden sm:flex items-center gap-1">

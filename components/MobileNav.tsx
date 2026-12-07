@@ -73,10 +73,10 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
         <div className="flex items-center justify-between h-14 px-6 border-b border-[var(--line)]">
           <Link 
             href="/" 
-            className="font-serif text-[26px] leading-none select-none text-[var(--ink)]"
+            className="font-serif text-[21px] leading-none whitespace-nowrap select-none text-[var(--ink)]"
             onClick={onClose}
           >
-            Anabia
+            Princess Anabiya
           </Link>
           <button 
             onClick={onClose}

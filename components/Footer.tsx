@@ -95,7 +95,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-8 border-t border-[var(--line)] mt-16 text-center">
-          <p className="text-[12px] text-[var(--muted)]">© Anabia. Made with care.</p>
+          <p className="text-[12px] text-[var(--muted)]">© Princess Anabiya. Made with care.</p>
         </div>
       </div>
     </footer>

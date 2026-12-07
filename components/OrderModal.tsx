@@ -170,7 +170,7 @@ export default function OrderModal({
         }
 
         // WhatsApp message for restock inquiry
-        const whatsappMsg = `⚠️ RESTOCK INQUIRY — customer wants this when available\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCity / State: ${formData.city.trim()}\nProduct: ${
+        const whatsappMsg = `⚠️ RESTOCK INQUIRY — Princess Anabiya (customer wants this when available)\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCity / State: ${formData.city.trim()}\nProduct: ${
           restockProduct?.name || "Catalog Item"
         }\nNotes: ${formData.notes.trim() || "None"}`;
 
@@ -221,7 +221,7 @@ export default function OrderModal({
           )
           .join("\n");
 
-        const message = `*New Order — Anabia*\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCompany: ${
+        const message = `*New Order — Princess Anabiya*\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCompany: ${
           formData.company_name.trim() || "N/A"
         }\nDelivery Address: ${formData.address.trim()}\nCity / State: ${formData.city.trim()}\n\n*Items:*\n${itemsList}\n\n*Subtotal: ₹${subtotal.toLocaleString(
           "en-IN"

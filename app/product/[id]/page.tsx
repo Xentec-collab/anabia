@@ -76,7 +76,7 @@ export async function generateMetadata({
   const product = await getProduct(id);
 
   if (!product) {
-    return { title: "Product Not Found — Anabia" };
+    return { title: "Product Not Found — Princess Anabiya" };
   }
 
   const formattedPrice =
@@ -85,10 +85,10 @@ export async function generateMetadata({
       : `₹${product.price.toLocaleString("en-IN")}`;
 
   return {
-    title: `${product.name} — Anabia`,
+    title: `${product.name} — Princess Anabiya`,
     description: product.description || `${product.name} — ${formattedPrice}. Considered things for considered people.`,
     openGraph: {
-      title: `${product.name} — Anabia`,
+      title: `${product.name} — Princess Anabiya`,
       description: product.description || `${product.name} — ${formattedPrice}`,
       images: product.image_url ? [{ url: product.image_url }] : [],
       url: `/product/${product.id}`,

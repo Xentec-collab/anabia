@@ -28,7 +28,7 @@ export default async function AdminHelpPage() {
           How to Upload Product Photos
         </h1>
         <p className="text-[14px] text-[#66645E] mb-8 leading-relaxed">
-          Anabia supports direct high-resolution image links hosted for free via{" "}
+          Princess Anabiya supports direct high-resolution image links hosted for free via{" "}
           <a
             href="https://imgbb.com"
             target="_blank"
@@ -122,7 +122,7 @@ export default async function AdminHelpPage() {
                 <div>
                   <span className="font-bold text-emerald-800">Option 1 (Easiest):</span>
                   <p className="text-[#66645E] mt-0.5">
-                    Just copy the link already in the box (e.g. <code>https://ibb.co/fGTVjCN8</code>). Anabia automatically converts it into the real image file for you!
+                    Just copy the link already in the box (e.g. <code>https://ibb.co/fGTVjCN8</code>). Princess Anabiya automatically converts it into the real image file for you!
                   </p>
                 </div>
                 <div className="pt-1 border-t border-[#F2F1EF]">
@@ -134,7 +134,7 @@ export default async function AdminHelpPage() {
                 <div className="pt-1 border-t border-[#F2F1EF]">
                   <span className="font-bold text-emerald-800">Option 3 (Embed code):</span>
                   <p className="text-[#66645E] mt-0.5">
-                    In the dropdown, select <strong>"HTML full linked"</strong> and copy the code. Anabia automatically extracts the image link from it.
+                    In the dropdown, select <strong>"HTML full linked"</strong> and copy the code. Princess Anabiya automatically extracts the image link from it.
                   </p>
                 </div>
               </div>
@@ -147,7 +147,7 @@ export default async function AdminHelpPage() {
             </span>
             <div>
               <h2 className="text-[14px] font-medium text-[#1A1A1A]">
-                Paste into Anabia Admin & Save
+                Paste into Princess Anabiya Admin & Save
               </h2>
               <p className="text-[13px] text-[#66645E] mt-1">
                 Paste the link or code into the <strong>Image URL</strong> field when adding or editing a product. The preview will load immediately, and you can click <strong>Save Product</strong>.
