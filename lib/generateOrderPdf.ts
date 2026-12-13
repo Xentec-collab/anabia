@@ -132,8 +132,8 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
       .text("Store: Princess Anabiya", 330, metaTop + 16)
       .text("Packaging: Plastic-free archival kraft", 330, metaTop + 30)
       .text("Dispatch: Within 48 hours", 330, metaTop + 43)
-      .text("Inquiries: ayanhusain2907@gmail.com", 330, metaTop + 56)
-      .text("WhatsApp: +91 9702025325", 330, metaTop + 69);
+      .text("Inquiries: zaidchunawala123@gmail.com", 330, metaTop + 56)
+      .text("WhatsApp: +91 9870804080", 330, metaTop + 69);
 
     // Divider before table - dynamically placed below customer & store blocks
     const tableTop = Math.max(225, customerY + 12);
@@ -333,7 +333,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
         footerY + 12,
         { align: "center", width: 505 }
       )
-      .text("© Princess Anabiya • Inquiries & Support: ayanhusain2907@gmail.com", 45, footerY + 24, {
+      .text("© Princess Anabiya • Inquiries & Support: zaidchunawala123@gmail.com", 45, footerY + 24, {
         align: "center",
         width: 505,
       });

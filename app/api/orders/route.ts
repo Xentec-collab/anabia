@@ -370,7 +370,7 @@ export async function POST(request: NextRequest) {
                               <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Store: <strong>Princess Anabiya</strong></div>
                               <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Packaging: <strong>Plastic-free paper</strong></div>
                               <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Dispatch SLA: <strong>Within 48 hours</strong></div>
-                              <div style="font-size: 13px; color: #555;">Support: ayanhusain2907@gmail.com</div>
+                              <div style="font-size: 13px; color: #555;">Support: zaidchunawala123@gmail.com</div>
                             </td>
                           </tr>
                         </table>
