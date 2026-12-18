@@ -115,7 +115,7 @@ export async function POST(request: NextRequest) {
       try {
         const senderEmail =
           process.env.RESEND_FROM_EMAIL ||
-          "Princess Anabiya Inquiries <onboarding@resend.dev>";
+          "Princess Anabia Inquiries <onboarding@resend.dev>";
 
         await resend.emails.send({
           from: senderEmail,

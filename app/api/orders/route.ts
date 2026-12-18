@@ -317,7 +317,7 @@ export async function POST(request: NextRequest) {
                           <tr>
                             <td valign="top">
                               <h1 style="margin: 0; font-family: 'Times New Roman', Georgia, serif; font-size: 26px; font-weight: normal; letter-spacing: 1px; color: #1A1A1A;">
-                                Princess Anabiya
+                                Princess Anabia
                               </h1>
                               <p style="margin: 4px 0 0; font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: #8A8780;">
                                 Archival Homewares & Objects
@@ -458,7 +458,7 @@ export async function POST(request: NextRequest) {
                     <tr>
                       <td style="padding: 24px 32px; background: #F9F8F6; border-top: 1px solid #E5E4E0; text-align: center;">
                         <p style="margin: 0 0 6px; font-size: 12px; color: #1A1A1A; font-weight: 500;">
-                          Princess Anabiya — Minimalist Homewares &amp; Objects
+                          Princess Anabia — Minimalist Homewares &amp; Objects
                         </p>
                         <p style="margin: 0; font-size: 11px; color: #8A8780;">
                           Small-batch production • Direct provenance from regional master artisans • Plastic-free dispatch
@@ -476,7 +476,7 @@ export async function POST(request: NextRequest) {
 
         const senderEmail =
           process.env.RESEND_FROM_EMAIL ||
-          "Princess Anabiya Orders <onboarding@resend.dev>";
+          "Princess Anabia Orders <onboarding@resend.dev>";
 
         // Build attachments array
         const attachments = pdfBuffer

@@ -60,7 +60,7 @@ export default function Navbar() {
               href="/"
               className="font-serif text-[20px] sm:text-[23px] lg:text-[26px] leading-none whitespace-nowrap select-none text-[var(--ink)] hover:opacity-80 transition-opacity"
             >
-              Princess Anabiya
+              Princess Anabia
             </Link>
           </div>
 

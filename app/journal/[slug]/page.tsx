@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const article = getArticleBySlug(slug);
   
-  if (!article) return { title: "Article Not Found — Princess Anabiya" };
+  if (!article) return { title: "Article Not Found — Princess Anabia" };
   
   return {
-    title: `${article.title} — Princess Anabiya Journal`,
+    title: `${article.title} — Princess Anabia Journal`,
     description: article.excerpt,
     openGraph: {
       title: article.title,

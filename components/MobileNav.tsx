@@ -74,7 +74,7 @@ export default function MobileNav({ isOpen, onClose }: MobileNavProps) {
             className="font-serif text-[21px] leading-none whitespace-nowrap select-none text-[var(--ink)]"
             onClick={onClose}
           >
-            Princess Anabiya
+            Princess Anabia
           </Link>
           <button 
             onClick={onClose}

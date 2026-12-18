@@ -186,7 +186,7 @@ export default function OrderModal({
         const orderRef = resData.orderId || "";
 
         // WhatsApp message for restock inquiry
-        const whatsappMsg = `⚠️ RESTOCK INQUIRY — Princess Anabiya\n${
+        const whatsappMsg = `⚠️ RESTOCK INQUIRY — Princess Anabia\n${
           orderRef ? `Ref: ${orderRef}\n` : ""
         }Customer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCity / State: ${formData.city.trim()}\nProduct: ${
           restockProduct?.name || "Catalog Item"
@@ -241,7 +241,7 @@ export default function OrderModal({
           )
           .join("\n");
 
-        const message = `*New Order — Princess Anabiya*${
+        const message = `*New Order — Princess Anabia*${
           orderRef ? `\n*Order Ref:* ${orderRef}` : ""
         }\nCustomer: ${formData.customer_name.trim()}\nPhone: ${cleanedPhone}\nCompany: ${
           formData.company_name.trim() || "N/A"

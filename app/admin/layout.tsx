@@ -4,7 +4,7 @@ import AdminHeader from "@/components/admin/AdminHeader";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Princess Anabiya Admin — Store Manager",
+  title: "Princess Anabia Admin — Store Manager",
   robots: {
     index: false,
     follow: false,

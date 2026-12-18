@@ -1,5 +1,5 @@
 export const STORE_INFO = {
-  name: "Princess Anabiya",
+  name: "Princess Anabia",
   gstin: "27COWPC5045P1Z6",
   email: "zaidchunawala123@gmail.com",
   whatsapp: "+91 9870804080",

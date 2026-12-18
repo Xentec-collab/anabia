@@ -30,7 +30,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
       margin: 45,
       info: {
         Title: `Order_${data.orderId}`,
-        Author: "Princess Anabiya",
+        Author: "Princess Anabia",
         Subject: "Wholesale Order Invoice",
       },
     });
@@ -52,7 +52,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
       .fontSize(18)
       .font("Helvetica-Bold")
       .fillColor(primaryColor)
-      .text("PRINCESS ANABIYA", 45, 45, { characterSpacing: 1.5, width: 295 });
+      .text("PRINCESS ANABIA", 45, 45, { characterSpacing: 1.5, width: 295 });
 
     doc
       .fontSize(8)

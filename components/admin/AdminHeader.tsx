@@ -45,7 +45,7 @@ export default function AdminHeader() {
             href="/admin"
             className="text-[16px] sm:text-[17px] font-medium tracking-tight text-[#1A1A1A] hover:opacity-80 transition-opacity whitespace-nowrap shrink-0"
           >
-            Princess Anabiya <span className="text-[11px] sm:text-[12px] font-normal uppercase tracking-widest text-[#8A8780] ml-1">Admin</span>
+            Princess Anabia <span className="text-[11px] sm:text-[12px] font-normal uppercase tracking-widest text-[#8A8780] ml-1">Admin</span>
           </Link>
 
           <nav className="hidden sm:flex items-center gap-1">
