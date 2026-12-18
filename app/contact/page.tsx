@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import toast from "react-hot-toast";
+import StoreLocationMap from "@/components/StoreLocationMap";
+import { STORE_INFO } from "@/lib/storeConfig";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -59,8 +61,8 @@ export default function ContactPage() {
         <div className="w-12 h-[1px] bg-[var(--line)]" />
       </div>
 
-      <div className="max-w-xl mx-auto px-6 pb-24">
-        <form onSubmit={handleSubmit} className="flex flex-col space-y-6">
+      <div className="max-w-4xl mx-auto px-6 pb-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+        <form onSubmit={handleSubmit} className="lg:col-span-7 flex flex-col space-y-6">
           <div className="flex flex-col">
             <label htmlFor="name" className="text-[11px] uppercase tracking-wider text-[var(--muted)] mb-1.5">
               Name
@@ -137,6 +139,56 @@ export default function ContactPage() {
             {isSubmitting ? "Sending..." : "Send message"}
           </button>
         </form>
+
+        {/* Store Location, Address, GSTIN & Minimap */}
+        <aside className="lg:col-span-5 space-y-5">
+          <div className="bg-[var(--surface)] border border-[var(--line)] p-6 space-y-4">
+            <div className="flex items-center gap-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]" />
+              <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--accent)] font-medium">
+                Visit Our Store
+              </span>
+            </div>
+
+            <div className="space-y-1">
+              <h2 className="font-serif text-[20px] text-[var(--ink)]">{STORE_INFO.name}</h2>
+              <p className="text-[13px] text-[var(--muted)] leading-relaxed">
+                {STORE_INFO.address}
+              </p>
+            </div>
+
+            <div className="pt-3 border-t border-[var(--line)] space-y-1.5 text-[13px]">
+              <p className="text-[var(--muted)]">
+                GSTIN:{" "}
+                <span className="font-mono text-[var(--ink)] font-medium">
+                  {STORE_INFO.gstin}
+                </span>
+              </p>
+              <p className="text-[var(--muted)]">
+                Email:{" "}
+                <a
+                  href={`mailto:${STORE_INFO.email}`}
+                  className="text-[var(--ink)] hover:text-[var(--accent)] underline underline-offset-2"
+                >
+                  {STORE_INFO.email}
+                </a>
+              </p>
+              <p className="text-[var(--muted)]">
+                WhatsApp:{" "}
+                <a
+                  href={`https://wa.me/${STORE_INFO.whatsapp.replace(/[^0-9]/g, "")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--ink)] hover:text-[var(--accent)] underline underline-offset-2"
+                >
+                  {STORE_INFO.whatsapp}
+                </a>
+              </p>
+            </div>
+          </div>
+
+          <StoreLocationMap />
+        </aside>
       </div>
     </div>
   );

@@ -1,4 +1,5 @@
 import PDFDocument from "pdfkit";
+import { STORE_INFO } from "@/lib/storeConfig";
 
 export interface OrderPdfItem {
   id: string;
@@ -125,18 +126,28 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
       .fillColor(mutedColor)
       .text("FULFILLMENT & CONTACT", 330, metaTop, { characterSpacing: 1 });
 
+    let storeY = metaTop + 16;
     doc
       .fontSize(9)
       .font("Helvetica")
       .fillColor(primaryColor)
-      .text("Store: Princess Anabiya", 330, metaTop + 16)
-      .text("Packaging: Plastic-free archival kraft", 330, metaTop + 30)
-      .text("Dispatch: Within 48 hours", 330, metaTop + 43)
-      .text("Inquiries: zaidchunawala123@gmail.com", 330, metaTop + 56)
-      .text("WhatsApp: +91 9870804080", 330, metaTop + 69);
+      .text(`Store: ${STORE_INFO.name}`, 330, storeY);
+    storeY += 13;
+    doc.text(`GSTIN: ${STORE_INFO.gstin}`, 330, storeY);
+    storeY += 13;
+    doc.text(`Address: ${STORE_INFO.address}`, 330, storeY, { width: 220 });
+    storeY += doc.heightOfString(`Address: ${STORE_INFO.address}`, { width: 220 }) + 3;
+    doc.text("Packaging: Plastic-free archival kraft", 330, storeY);
+    storeY += 13;
+    doc.text("Dispatch: Within 48 hours", 330, storeY);
+    storeY += 13;
+    doc.text(`Inquiries: ${STORE_INFO.email}`, 330, storeY);
+    storeY += 13;
+    doc.text(`WhatsApp: ${STORE_INFO.whatsapp}`, 330, storeY);
+    storeY += 13;
 
     // Divider before table - dynamically placed below customer & store blocks
-    const tableTop = Math.max(225, customerY + 12);
+    const tableTop = Math.max(225, customerY + 12, storeY + 8);
     doc
       .moveTo(45, tableTop)
       .lineTo(550, tableTop)
@@ -333,7 +344,7 @@ export function generateOrderPdf(data: OrderPdfData): Promise<Buffer> {
         footerY + 12,
         { align: "center", width: 505 }
       )
-      .text("© Princess Anabiya • Inquiries & Support: zaidchunawala123@gmail.com", 45, footerY + 24, {
+      .text(`© ${STORE_INFO.name} • GSTIN: ${STORE_INFO.gstin} • ${STORE_INFO.email}`, 45, footerY + 24, {
         align: "center",
         width: 505,
       });

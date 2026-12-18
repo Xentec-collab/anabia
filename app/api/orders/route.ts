@@ -5,6 +5,7 @@ import resend from "@/lib/resend";
 import { generateOrderPdf } from "@/lib/generateOrderPdf";
 import { ordersRateLimiter, getClientIp, checkRateLimit } from "@/lib/ratelimit";
 import { DEMO_PRODUCTS } from "@/lib/demoProducts";
+import { STORE_INFO } from "@/lib/storeConfig";
 
 // Sanitize email headers to prevent CRLF injection
 function sanitizeHeader(str?: string | null): string {
@@ -367,10 +368,12 @@ export async function POST(request: NextRequest) {
                               <h3 style="margin: 0 0 10px; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #8A8780;">
                                 Fulfillment Info
                               </h3>
-                              <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Store: <strong>Princess Anabiya</strong></div>
+                              <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Store: <strong>${STORE_INFO.name}</strong></div>
+                              <div style="font-size: 13px; color: #555; margin-bottom: 4px;">GSTIN: <strong>${STORE_INFO.gstin}</strong></div>
+                              <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Address: ${STORE_INFO.address}</div>
                               <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Packaging: <strong>Plastic-free paper</strong></div>
                               <div style="font-size: 13px; color: #555; margin-bottom: 4px;">Dispatch SLA: <strong>Within 48 hours</strong></div>
-                              <div style="font-size: 13px; color: #555;">Support: zaidchunawala123@gmail.com</div>
+                              <div style="font-size: 13px; color: #555;">Support: ${STORE_INFO.email}</div>
                             </td>
                           </tr>
                         </table>
